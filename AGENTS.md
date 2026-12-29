@@ -34,9 +34,8 @@ table in the README. `docker compose up` runs the whole panel on one port.
 `pnpm build:cli` bundles the publishable `ingot-workbench` package and
 `pnpm pack:cli` packs it. Both are deliberately outside `pnpm build`, which
 builds what goes in the container. Publishing is `cd apps/cli && npm publish`
-(its `prepack` builds the panel and the bundle) and has never been run: the
-package has no `license` field because the repository has no LICENSE, which is
-the one thing to settle before a first publish.
+(its `prepack` builds the panel and the bundle) and has never been run. The
+repository and the package are MIT licensed.
 
 ## Non-negotiables
 

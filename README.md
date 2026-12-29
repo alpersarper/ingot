@@ -400,3 +400,7 @@ unresolved, not as passing. See [DECISIONS.md](DECISIONS.md#quality-bar).
   should be. Neither is a fork of the other: `apps/cli` is a launcher over the
   same `startPanel`, so there is one server to reason about.
   [DECISIONS.md](DECISIONS.md#distribution).
+
+## License
+
+[MIT](LICENSE)
