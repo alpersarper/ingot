@@ -8,6 +8,18 @@ distillation quality**: taking a pile of components captured from several places
 and resolving them into one design system that actually holds together, with
 every decision traceable and overridable.
 
+> **Status:** working prototype; development is currently paused. The engine, panel, Chrome
+> extension and CLI are in this repository and covered by the test suite. The
+> `ingot-workbench` npm package is **not published yet**, so today you run Ingot
+> from a clone (below) or with Docker.
+
+**Contents:** [What is here](#what-is-in-this-repository-today) ·
+[Quick start](#quick-start) · [The extension](#the-extension) ·
+[The assistant](#the-assistant-optional) ·
+[What leaves your machine](#what-leaves-your-machine) ·
+[Development](#development) · [The pipeline](#the-pipeline) ·
+[Fixture sets](#the-fixture-sets) · [Design constraints](#design-constraints)
+
 ## What is in this repository today
 
 The deterministic distillation engine, proven end to end on fixture data, and
@@ -25,7 +37,7 @@ packages/engine/   the distillation core -- pure, no DOM, no I/O, no network
 apps/server/       panel server: storage behind an interface, API, engine host
 apps/panel/        the workbench UI -- React, Vite, Tailwind, shadcn conventions
 apps/extension/    the Chrome capture extension -- MV3, no framework, loads unpacked
-apps/cli/          the published `ingot-workbench` package: `npx` starts the panel
+apps/cli/          the `ingot-workbench` package: one command starts the panel
 fixtures/          four hand-authored capture sets standing in for real captures
 examples/          generated tokens.json + design-kit.md + DESIGN.md, committed as evidence
 schemas/           normative JSON Schema for both formats
@@ -36,22 +48,32 @@ scripts/skeleton.ts  fixtures -> examples
 ## Quick start
 
 ```bash
-npx ingot-workbench
+git clone https://github.com/alpersarper/ingot.git && cd ingot
+pnpm install
+pnpm build:cli
+node apps/cli/bin/ingot.mjs
 ```
 
-That is the whole setup. It starts the panel on <http://127.0.0.1:4310> and opens
-it, already paired. **No account, no sign-up, no Docker, no database to
-provision** -- the library is a SQLite file in `~/.ingot`, and nothing leaves your
-machine unless you turn the optional [assistant](#the-assistant-optional) on.
-Ctrl-C stops it; run it again and your library is where you left it.
+It starts the panel on <http://127.0.0.1:4310> and opens it, already paired.
+**No account, no sign-up, no Docker, no database to provision** -- the library
+is a SQLite file in `~/.ingot`, and nothing leaves your machine unless you turn
+the optional [assistant](#the-assistant-optional) on. Ctrl-C stops it; run it
+again and your library is where you left it.
+
+Once the package is published, the same thing is one command, with nothing to
+clone or build:
+
+```bash
+npx ingot-workbench
+```
 
 > The npm name `ingot` belongs to an unrelated, abandoned 2014 package, so the
 > published package carries the product's other word. The command it installs is
 > `ingot`.
 
-Needs Node 22+. `--port`, `--data-dir`, `--host` and `--no-open` are there when
-you need them (`npx ingot-workbench --help`), and so is every `INGOT_*`
-environment variable in [docs/panel.md](docs/panel.md#running-it); flags win.
+Needs Node 22+ and pnpm 10. `--port`, `--data-dir`, `--host` and `--no-open` are
+there when you need them (`node apps/cli/bin/ingot.mjs --help`), and so is every
+`INGOT_*` environment variable in [docs/panel.md](docs/panel.md#running-it); flags win.
 One data directory serves one panel at a time: to run a second panel, give it its
 own `--data-dir`.
 For a long-lived install -- a pinned image, a managed volume, a restart policy --
@@ -82,7 +104,7 @@ spec -- see [DECISIONS.md](DECISIONS.md#hard-boundaries-v1-scope).
 
 ### The durable path: Docker
 
-`npx` is the fastest way in and the right one for trying Ingot, working through a
+The CLI is the fastest way in and the right one for trying Ingot, working through a
 kit, or running it now and then. Reach for Docker when the panel should be a
 fixture rather than a command you remember: a pinned image, a volume with a
 backup story, and a process that comes back after a reboot.
